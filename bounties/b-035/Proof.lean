@@ -89,7 +89,10 @@ private theorem decodeOptKey_inv {bs : Bytes} {k : Option Pubkey} {r : Bytes}
     exact Or.inr ⟨key, rfl, hlen, by rw [hbs]; simp⟩
   · cases h
 
-theorem decodeOp_canonical (k : Kind) (d : Bytes) (op : Op)
+end LeanGuard
+
+open LeanGuard in
+theorem LeanGuard.decodeOp_canonical (k : Kind) (d : Bytes) (op : Op)
     (h : decodeOp k d = some op) :
     op.kind = k ∧ op.WellFormed ∧ encodeOp op = d := by
   cases k with
@@ -262,5 +265,3 @@ theorem decodeOp_canonical (k : Kind) (d : Bytes) (op : Op)
     · cases h
   | memo =>
     simp only [decodeOp] at h; cases h; exact ⟨rfl, trivial, rfl⟩
-
-end LeanGuard
