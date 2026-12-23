@@ -216,11 +216,14 @@ private theorem withdraw_share_nondecreasing (pool pool' : Pool)
     exact withdraw_div_nondecreasing (pool.vaultA - pool.owedA) (pool.vaultB - pool.owedB)
       (pool.lpSupply + MINIMUM_LIQUIDITY) amount)
 
+end TokenSwap
+
 -- ============================================================
 -- Main theorem
 -- ============================================================
 
-theorem step_lp_share_value_nondecreasing (config : Config) (pool pool' : Pool)
+open TokenSwap in
+theorem TokenSwap.step_lp_share_value_nondecreasing (config : Config) (pool pool' : Pool)
     (hp : pool.Inv) (hs : Step config pool pool') :
     pool.effectiveA * pool.effectiveB * (pool'.lpSupply + MINIMUM_LIQUIDITY) ^ 2 ≤
       pool'.effectiveA * pool'.effectiveB * (pool.lpSupply + MINIMUM_LIQUIDITY) ^ 2 := by
@@ -239,5 +242,3 @@ theorem step_lp_share_value_nondecreasing (config : Config) (pool pool' : Pool)
     exact deposit_share_nondecreasing pool pool' w w' amountA amountB minimumLpOut hp h
   | withdraw w w' amount minimumAOut minimumBOut h =>
     exact withdraw_share_nondecreasing pool pool' w w' amount minimumAOut minimumBOut hp h
-
-end TokenSwap
