@@ -386,6 +386,42 @@
     ],
     "run": null
   },
+  "proof-drift-watcher": {
+    "repo": "Radenlingga/proof-drift-watcher",
+    "ref": "d342ff685151e31ca1e2a1b261531d074b2601a2",
+    "subdir": "",
+    "commit": "d342ff685151e31ca1e2a1b261531d074b2601a2",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "policy": 5,
+    "digest": "dc4d5e4a68e6f323da6d8b38f3c11c605bb9bc1f97e9064ce33fb1f7a6717a6f",
+    "exempt": [],
+    "dependencies": [],
+    "checkedModules": 1,
+    "checkedAt": "2026-12-24T12:34:38.486Z",
+    "modules": 1,
+    "theorems": 20,
+    "named": 18,
+    "census": [
+      {
+        "axioms": [],
+        "theorems": 10
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "theorems": 8
+      }
+    ],
+    "hookAccepted": [],
+    "ok": true,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "run": "https://github.com/kaylum54/lean-directory/actions/runs/51585892476"
+  },
   "quantum-passport": {
     "repo": "QuantumPassport/quantum-passport",
     "ref": "035aa0abcb00e7941bf81cdd38761a5daac33a66",
@@ -435,6 +471,100 @@
       "Classical.choice"
     ],
     "run": null
+  },
+  "sealed-arena": {
+    "repo": "deliremzi80/sealed-arena",
+    "ref": "ff756693139d04aac8f99e37543116f86fb44951",
+    "subdir": "",
+    "commit": "ff756693139d04aac8f99e37543116f86fb44951",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "policy": 5,
+    "digest": "7b01660591076a4c61c751de3c10e6a4736a195f9f90d05e8e3f89c27b5fb1c4",
+    "exempt": [],
+    "dependencies": [],
+    "checkedModules": 1,
+    "checkedAt": "2026-12-23T10:22:51.923Z",
+    "modules": 1,
+    "theorems": 19,
+    "named": 9,
+    "census": [
+      {
+        "axioms": [],
+        "theorems": 2
+      },
+      {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "theorems": 3
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "theorems": 4
+      }
+    ],
+    "hookAccepted": [],
+    "ok": true,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "run": "https://github.com/kaylum54/lean-directory/actions/runs/51308280960"
+  },
+  "solana-os-pq": {
+    "repo": "Solizardking/PqRegistry-Lean-package",
+    "ref": "52837688b05a93330b0faf17d1b4c1293e816e9b",
+    "subdir": "",
+    "commit": "52837688b05a93330b0faf17d1b4c1293e816e9b",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "policy": 5,
+    "digest": "4f1c88754a58fb8a3b3679bce40ccfc32ab5b47ac792a95f04dd14c8e8e05c17",
+    "exempt": [],
+    "dependencies": [],
+    "checkedModules": 9,
+    "checkedAt": "2026-12-18T20:30:00.432Z",
+    "modules": 9,
+    "theorems": 194,
+    "named": 118,
+    "census": [
+      {
+        "axioms": [],
+        "theorems": 44
+      },
+      {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "theorems": 8
+      },
+      {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "theorems": 25
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "theorems": 41
+      }
+    ],
+    "hookAccepted": [],
+    "ok": true,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "run": "https://github.com/kaylum54/lean-directory/actions/runs/50382007911"
   },
   "solana-theorem": {
     "repo": "0xAttrition/solana-theorem",

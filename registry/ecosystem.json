@@ -663,23 +663,23 @@
   },
   {
     "slug": "solana-os-pq",
-    "packageName": "Solizardking/solana-os-pq",
-    "version": "649673eef4882b1c7207639f93fae3d935f0207a",
+    "packageName": "Solizardking/PqRegistry-Lean-package",
+    "version": "52837688b05a93330b0faf17d1b4c1293e816e9b",
     "tier": "ecosystem",
     "category": "cryptography",
-    "summary": "Experimental, unaudited post-quantum key registry for Solana: records key commitments, not verified signatures; Lean model proves 29 of 35 statements.",
+    "summary": "Lean 4 model of a Solana registry for post-quantum public-key commitments: register, replace and remove steps, with record and instruction encodings. It stores commitments and does not verify post-quantum signatures. Unaudited.",
     "license": "Apache-2.0",
     "repository": {
-      "url": "https://github.com/Solizardking/solana-os-pq",
+      "url": "https://github.com/Solizardking/PqRegistry-Lean-package",
       "owner": "Solizardking",
-      "repo": "solana-os-pq",
+      "repo": "PqRegistry-Lean-package",
       "defaultBranch": "main"
     },
     "github": {
       "stars": 0,
-      "language": "Rust",
-      "pushedAt": "2026-12-06T01:21:14Z",
-      "indexedAt": "2026-12-06T15:49:49.284Z"
+      "language": "Lean",
+      "pushedAt": "2026-12-18T20:28:23Z",
+      "indexedAt": "2026-12-24T12:38:00.607Z"
     },
     "lean": {
       "toolchain": "leanprover/lean4:v4.36.0",
@@ -693,15 +693,15 @@
         "Falcon-512",
         "ML-DSA-44"
       ],
-      "useCase": "Anchor post-quantum public-key commitments on-chain now, so an authority's PQ keys are on record before any runtime can verify PQ signatures."
+      "useCase": "Study or reuse a small account-registry model with proofs that only the owner changes a record, that lamports are conserved and that records decode to what was encoded."
     },
     "install": {
-      "cli": "git clone https://github.com/Solizardking/solana-os-pq.git && cd solana-os-pq/formal && lake build",
-      "lakeRequire": "[[require]]\nname = \"PqRegistry\"\ngit = \"https://github.com/Solizardking/solana-os-pq\"\nsubDir = \"formal\"\nrev = \"649673eef4882b1c7207639f93fae3d935f0207a\""
+      "cli": "git clone https://github.com/Solizardking/PqRegistry-Lean-package.git && cd PqRegistry-Lean-package && git checkout 52837688b05a93330b0faf17d1b4c1293e816e9b && lake build",
+      "lakeRequire": "[[require]]\nname = \"PqRegistry\"\ngit = \"https://github.com/Solizardking/PqRegistry-Lean-package\"\nrev = \"52837688b05a93330b0faf17d1b4c1293e816e9b\""
     },
     "verification": {
       "status": "indexed-external",
-      "note": "Metadata and lean-toolchain read from the GitHub repository."
+      "note": "Pinned to 5283768, a standalone package extracted from the earlier solana-os-pq repository, which is no longer public. 67 theorems about a hand-written model, no sorry: only a signing owner changes its record, each step conserves lamports between the owner and the record, Remove refunds the whole balance, and record and instruction encodings round-trip. The lamport results assume the record address differs from the owner's; PDA derivation, rent and the clock are inputs. The Rust program is not in this package, and nothing links the model to deployed bytes. The author names mainnet program 4Qsunqiug2kSojoMWPPtnfShe7U3M3KiWmnBWPBrDkig as the registry: on 24 Dec its 78,280 bytes hashed to the value in the author's pull request (b0808be9...7855d), and it was upgradeable by a program-derived address. Lean Directory's check (run 50382007911) counted 194 theorems in 9 modules, none on non-standard axioms. No third-party audit."
     }
   },
   {
@@ -1533,6 +1533,166 @@
     "verification": {
       "status": "indexed-external",
       "note": "Pinned to 6d4f54c. Built and maintained by Lean Directory. The theorems cover the Lean checker over a documented transaction subset (README, What v0 accepts); the TypeScript wiring that calls it is tested, not proved."
+    }
+  },
+  {
+    "slug": "sealed-arena",
+    "packageName": "deliremzi80/sealed-arena",
+    "version": "ff756693139d04aac8f99e37543116f86fb44951",
+    "tier": "ecosystem",
+    "category": "defi",
+    "summary": "Lean 4 model of settlement arithmetic for a commit-reveal duel game on Solana devnet: payout plus fee equals the pot, fee rates above 5% are rejected, and a settled duel cannot settle again. The Rust program itself is not verified.",
+    "license": "MIT",
+    "repository": {
+      "url": "https://github.com/deliremzi80/sealed-arena",
+      "owner": "deliremzi80",
+      "repo": "sealed-arena",
+      "defaultBranch": "main"
+    },
+    "github": {
+      "stars": 0,
+      "language": "HTML",
+      "pushedAt": "2026-12-23T10:20:10Z",
+      "indexedAt": "2026-12-24T12:38:00.607Z"
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "rootModule": "SealedArenaProof",
+      "requiresMathlib": false
+    },
+    "solana": {
+      "programs": [
+        "System"
+      ],
+      "useCase": "Study a one-file payout and fee model for a two-player commit-reveal game, beside the Rust program it was written for."
+    },
+    "install": {
+      "cli": "git clone https://github.com/deliremzi80/sealed-arena.git && cd sealed-arena && git checkout ff756693139d04aac8f99e37543116f86fb44951 && lake build",
+      "lakeRequire": "[[require]]\nname = \"sealed_arena\"\ngit = \"https://github.com/deliremzi80/sealed-arena\"\nrev = \"ff756693139d04aac8f99e37543116f86fb44951\""
+    },
+    "verification": {
+      "status": "indexed-external",
+      "note": "Pinned to ff75669. One file with six theorems about a hand-written settlement model: payout plus fee equals twice the entry, a fee rate above 500 basis points is rejected, and a settled duel cannot settle again. The SHA-256 commitments, signer checks, choice of winner and MagicBlock delegation are not modelled, and the Rust is not proved to match the model. In the Rust program at this commit no instruction moves the entry amounts: settlement records a payout and a fee, and the account that created the duel, which is also player A, supplies the winning side. Lean Directory's check (run 51308280960) counted 19 theorems in 1 module, none on non-standard axioms. Devnet only; no third-party audit."
+    }
+  },
+  {
+    "slug": "proof-drift-watcher",
+    "packageName": "Radenlingga/proof-drift-watcher",
+    "version": "d342ff685151e31ca1e2a1b261531d074b2601a2",
+    "tier": "ecosystem",
+    "category": "agent",
+    "summary": "Python CI check that a deployed Solana program's bytecode hash and upgrade authority still match the pins recorded with its Lean proof. The Lean package models only the ok, drift and error statuses and their exit codes.",
+    "license": "MIT",
+    "repository": {
+      "url": "https://github.com/Radenlingga/proof-drift-watcher",
+      "owner": "Radenlingga",
+      "repo": "proof-drift-watcher",
+      "defaultBranch": "main"
+    },
+    "github": {
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-12-12T15:00:03Z",
+      "indexedAt": "2026-12-24T12:38:00.607Z"
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "rootModule": "ProofDriftWatcher",
+      "requiresMathlib": false
+    },
+    "solana": {
+      "programs": [
+        "BPF Loader Upgradeable"
+      ],
+      "useCase": "Run in CI next to a Lean proof of a deployed program, so an upgrade or an upgrade-authority change fails the build until the proof is checked again and re-pinned."
+    },
+    "install": {
+      "cli": "git clone https://github.com/Radenlingga/proof-drift-watcher.git && cd proof-drift-watcher && git checkout d342ff685151e31ca1e2a1b261531d074b2601a2 && lake build",
+      "lakeRequire": "[[require]]\nname = \"proof-drift-watcher\"\ngit = \"https://github.com/Radenlingga/proof-drift-watcher\"\nrev = \"d342ff685151e31ca1e2a1b261531d074b2601a2\""
+    },
+    "verification": {
+      "status": "indexed-external",
+      "note": "Pinned to d342ff6. The checker is proof_drift_watcher.py (Python standard library, 40 offline unit tests, the author's): it follows the upgradeable loader's ProgramData, compares the upgrade authority, and hashes everything after the 45-byte header, trailing zero padding included, so the pinned hash must be taken from the deployed account. It trusts the RPC it is given and does not link the hash to a source commit; LoaderV4 programs are refused. The Lean package is one file with 12 theorems about the ok, drift and error statuses and their exit codes; the Python script does not run it. Lean Directory's check (run 51585892476) counted 20 theorems in 1 module, none on non-standard axioms. No third-party audit."
+    }
+  },
+  {
+    "slug": "lean-sealed-auction",
+    "packageName": "rpinho/lean-sealed-auction",
+    "version": "dbe6ec1cf7bdf6b1f21fe69904955238172e8ca9",
+    "tier": "ecosystem",
+    "category": "defi",
+    "summary": "Sealed-bid commit-reveal SOL auction in Lean 4 on lean-svm, with handler specs, lamport conservation, solvency, phase and winner rules proved on the Lean entrypoint in lean-svm's transaction model. LiteSVM-tested; not deployed.",
+    "license": "MIT",
+    "repository": {
+      "url": "https://github.com/rpinho/lean-sealed-auction",
+      "owner": "rpinho",
+      "repo": "lean-sealed-auction",
+      "defaultBranch": "main"
+    },
+    "github": {
+      "stars": 0,
+      "language": "Lean",
+      "pushedAt": "2026-12-10T20:34:26Z",
+      "indexedAt": "2026-12-24T13:05:56.891Z"
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "rootModule": "SealedAuction",
+      "requiresMathlib": false
+    },
+    "solana": {
+      "programs": [
+        "System"
+      ],
+      "useCase": "Study a sealed-bid auction with SHA-256 bid commitments, canonical PDA bid records and slashing of bids never revealed, whose handlers carry conservation, solvency and phase proofs in lean-svm's transaction model."
+    },
+    "install": {
+      "cli": "git clone https://github.com/rpinho/lean-sealed-auction.git && cd lean-sealed-auction && git checkout dbe6ec1cf7bdf6b1f21fe69904955238172e8ca9 && lake build",
+      "lakeRequire": "[[require]]\nname = \"lean-sealed-auction\"\ngit = \"https://github.com/rpinho/lean-sealed-auction\"\nrev = \"dbe6ec1cf7bdf6b1f21fe69904955238172e8ca9\""
+    },
+    "verification": {
+      "status": "indexed-external",
+      "note": "Pinned to dbe6ec1 (adds the MIT licence to 49824a8); lean-svm ce2df0f. Proofs are about the Lean entrypoint and handlers in lean-svm's transaction model (serializeTxWithCpi, commitTx), assuming its transaction-size bounds and a CPI handler that meets its Agave policy: per-opcode handler specs, lamport conservation, solvency kept from one instruction to the next, winner monotonicity and exclusion from refunds, phase checks, commitment mismatch and copied-commitment rejection, canonical PDA checks. Liveness is four concrete example transactions. AuctionLedgerInv is proved on an abstract step model not linked to the handlers. SHA-256 and PDA derivation are lean-svm's models of the syscalls. The --certify ELF (10,384 bytes per the author) and the 6 LiteSVM tests are the author's runs; the compiled bytes are not proved to match beyond lean-svm's compile-time checks, and lean-svm's lowering is in its trusted base. Lean Directory's check (run 51585892525) found no non-standard axioms in 1,195 theorems and its kernel replay passed, but it refused eight parser and printer entries in two lean-svm ce2df0f modules (TxForward, ConstructiveAuto), because they run inside the Lean of anyone who imports them. So there is no kernel-check record. Not deployed; no third-party audit."
+    }
+  },
+  {
+    "slug": "lean-math-bounty",
+    "packageName": "rpinho/lean-math-bounty",
+    "version": "5468712680912cd87472eb11bb6fd21878dec058",
+    "tier": "ecosystem",
+    "category": "vault",
+    "summary": "Lean 4 SOL bounty vault on lean-svm that pays only for a checked point-and-weight certificate improving a bound for sets avoiding unit equilateral triangles. Claim checks and conservation proved on the Lean entrypoint. Not deployed.",
+    "license": "MIT",
+    "repository": {
+      "url": "https://github.com/rpinho/lean-math-bounty",
+      "owner": "rpinho",
+      "repo": "lean-math-bounty",
+      "defaultBranch": "main"
+    },
+    "github": {
+      "stars": 0,
+      "language": "Lean",
+      "pushedAt": "2026-12-10T20:34:27Z",
+      "indexedAt": "2026-12-24T13:05:56.892Z"
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "rootModule": "MathBounty",
+      "requiresMathlib": false
+    },
+    "solana": {
+      "programs": [
+        "System"
+      ],
+      "useCase": "Study an escrow that releases SOL only when an on-chain checker accepts a combinatorial certificate strictly improving the recorded bound, with the checker's soundness and the claim, top-up and expiry paths proved in lean-svm's transaction model."
+    },
+    "install": {
+      "cli": "git clone https://github.com/rpinho/lean-math-bounty.git && cd lean-math-bounty && git checkout 5468712680912cd87472eb11bb6fd21878dec058 && lake build",
+      "lakeRequire": "[[require]]\nname = \"lean-math-bounty\"\ngit = \"https://github.com/rpinho/lean-math-bounty\"\nrev = \"5468712680912cd87472eb11bb6fd21878dec058\""
+    },
+    "verification": {
+      "status": "indexed-external",
+      "note": "Pinned to 5468712 (adds the MIT licence to d1bb7b1); lean-svm ce2df0f. The certificate checker is proved sound for a finite statement: for any set of points in Z[omega, eta] with no unit equilateral triangle, the weighted hit rate over any list of translates is at most the claimed ratio. The README reads this as an upper bound on a planar density constant; that step is not formalized. On the Lean entrypoint in lean-svm's transaction model, assuming its transaction-size bounds: a successful claim had a signing solver, an open, unexpired, program-owned vault, a strict improvement and a passing certificate; malformed or non-improving claims fail; lamports of the first two accounts are conserved. Liveness is one concrete expired-bounty example. The --certify ELF (14,200 bytes per the author) and the 4 LiteSVM tests are the author's runs; lean-svm's lowering is in its trusted base. Lean Directory's check (run 51585892611) found no non-standard axioms in 1,396 theorems and its kernel replay passed, but it refused eight parser and printer entries in two lean-svm ce2df0f modules (TxForward, ConstructiveAuto), because they run inside the Lean of anyone who imports them. So there is no kernel-check record. Not deployed; no third-party audit."
     }
   }
 ]

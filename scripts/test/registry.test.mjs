@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { ALLOWED_STANDARD_AXIOMS, assertStandardAxioms, buildProgramsIndex, FORBIDDEN_TOKEN, hashable, kernelCheckError, kernelCheckFlags, parseAxiomOutput, staleOutputs, THEOREM_DECL } from '../build-registry.mjs';
+import { ALLOWED_STANDARD_AXIOMS, assertStandardAxioms, buildProgramsIndex, buildRegistry, FORBIDDEN_TOKEN, hashable, kernelCheckError, kernelCheckFlags, parseAxiomOutput, staleOutputs, THEOREM_DECL } from '../build-registry.mjs';
 import { AUDIT_POLICY } from '../audit-listing.mjs';
 import { encodeBase58 } from '../../packages/mint-proof/src/index.mjs';
 import { REGISTRY } from '../../registry/index.mjs';
@@ -216,4 +216,12 @@ it('hashable ignores refresh timestamps and keeps every other field', () => {
   const t = (at, stars) => ({ slug: 'x', github: { stars, pushedAt: at, indexedAt: at }, kernelCheck: { checkedAt: at, commit: 'abc' } });
   assert.equal(hashable(t('2026-12-01T00:00:00Z', 3)), hashable(t('2026-12-09T00:00:00Z', 3)));
   assert.notEqual(hashable(t('2026-12-01T00:00:00Z', 3)), hashable(t('2026-12-01T00:00:00Z', 4)));
+});
+
+describe('build-registry --listings-only', () => {
+  it('carries the committed core entries over unchanged and refuses when one is missing', () => {
+    const core = REGISTRY.tools.filter((t) => t.tier === 'core');
+    assert.deepEqual(buildRegistry(REGISTRY.tools).registry.tools.filter((t) => t.tier === 'core'), core);
+    assert.throws(() => buildRegistry(REGISTRY.tools.filter((t) => t.slug !== core[0].slug)), /is not in the committed index/);
+  });
 });

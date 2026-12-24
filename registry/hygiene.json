@@ -845,6 +845,32 @@
     ],
     "statedCore": null
   },
+  "proof-drift-watcher": {
+    "commit": "d342ff685151e31ca1e2a1b261531d074b2601a2",
+    "leanFiles": 1,
+    "coreLines": 18,
+    "proofLines": 44,
+    "counts": {
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "decide +kernel": 0,
+      "ofReduceBool": 0,
+      "trustCompiler": 0,
+      "set_option maxHeartbeats": 0,
+      "set_option maxRecDepth": 0
+    },
+    "maxHeartbeats": [],
+    "maxRecDepth": [],
+    "hits": [],
+    "notProven": [],
+    "statedCore": null,
+    "build": {
+      "ciBuildStepSeconds": 19,
+      "run": "https://github.com/kaylum54/lean-directory/actions/runs/51585892476"
+    }
+  },
   "quantum-passport": {
     "commit": "035aa0abcb00e7941bf81cdd38761a5daac33a66",
     "leanFiles": 6,
@@ -873,6 +899,58 @@
       }
     ],
     "statedCore": null
+  },
+  "sealed-arena": {
+    "commit": "ff756693139d04aac8f99e37543116f86fb44951",
+    "leanFiles": 1,
+    "coreLines": 28,
+    "proofLines": 48,
+    "counts": {
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "decide +kernel": 0,
+      "ofReduceBool": 0,
+      "trustCompiler": 0,
+      "set_option maxHeartbeats": 0,
+      "set_option maxRecDepth": 0
+    },
+    "maxHeartbeats": [],
+    "maxRecDepth": [],
+    "hits": [],
+    "notProven": [],
+    "statedCore": null,
+    "build": {
+      "ciBuildStepSeconds": 16,
+      "run": "https://github.com/kaylum54/lean-directory/actions/runs/51308280960"
+    }
+  },
+  "solana-os-pq": {
+    "commit": "52837688b05a93330b0faf17d1b4c1293e816e9b",
+    "leanFiles": 9,
+    "coreLines": 317,
+    "proofLines": 979,
+    "counts": {
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "bv_decide": 0,
+      "decide +kernel": 0,
+      "ofReduceBool": 0,
+      "trustCompiler": 0,
+      "set_option maxHeartbeats": 0,
+      "set_option maxRecDepth": 0
+    },
+    "maxHeartbeats": [],
+    "maxRecDepth": [],
+    "hits": [],
+    "notProven": [],
+    "statedCore": null,
+    "build": {
+      "ciBuildStepSeconds": 18,
+      "run": "https://github.com/kaylum54/lean-directory/actions/runs/50382007911"
+    }
   },
   "solana-theorem": {
     "commit": "274ee4dab68e83d9b10b7dd87a62cb72f2ee5977",

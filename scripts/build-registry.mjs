@@ -311,7 +311,9 @@ export const registryDigest = (tools) => sha256([
 ].join('\n'));
 export const hashable = (value) => JSON.stringify(value, (k, v) => (TIMESTAMPS.has(k) ? undefined : v));
 
-function buildRegistry() {
+/** `reuse`: the core entries of the committed index, for a listing-only change on a machine that cannot build Lean. CI's
+ *  check:registry still builds them fresh and fails if they differ. */
+export function buildRegistry(reuse = null) {
   const manifestFiles = readdirSync(MANIFESTS_DIR)
     .filter((f) => f.endsWith('.json'))
     .sort();
@@ -319,9 +321,10 @@ function buildRegistry() {
   const coreTools = [];
   for (const file of manifestFiles) {
     const manifest = JSON.parse(readFileSync(join(MANIFESTS_DIR, file), 'utf8'));
-    const entry = verifyPackage(manifest);
+    const entry = reuse ? reuse.find((t) => t.tier === 'core' && t.slug === manifest.slug && t.version === manifest.version) : verifyPackage(manifest);
+    if (!entry) throw new Error(`${manifest.slug}@${manifest.version} is not in the committed index: run the full build`);
     coreTools.push(entry);
-    console.log(
+    if (!reuse) console.log(
       `VERIFIED [core] ${entry.slug}@${entry.version} | ${entry.verification.theoremCount} theorems | 0 sorry | axioms=[${entry.verification.axioms.join(', ')}] | sha256=${entry.verification.sourceSha256.slice(0, 16)}...`
     );
   }
@@ -433,7 +436,9 @@ export function staleOutputs(outputs) {
 
 function main() {
   const check = process.argv.includes('--check');
-  const { registry, programs } = buildRegistry();
+  const listingsOnly = process.argv.includes('--listings-only');
+  if (check && listingsOnly) throw new Error('--check always builds the core libraries: drop --listings-only');
+  const { registry, programs } = buildRegistry(listingsOnly ? JSON.parse(readFileSync(OUT_JSON, 'utf8')).tools : null);
   const outputs = [
     [OUT_JSON, OUT_MJS, 'REGISTRY', registry],
     [PROGRAMS_JSON, PROGRAMS_MJS, 'PROGRAMS_INDEX', programs],
@@ -457,7 +462,7 @@ function main() {
   writeFileSync(POLICY_MJS, policyMjs(), 'utf8');
   const s = registry.stats;
   console.log(
-    `\nREGISTRY BUILT: ${s.coreTools} core (kernel-audited) + ${s.ecosystemTools} ecosystem (GitHub-indexed) = ${s.totalTools} tools | ${s.totalLeanFiles} Lean files, ${s.totalTheorems} kernel-audited theorems, 0 sorrys, 0 custom axioms | ${programs.attestedPrograms} CI-attested programs.\nTree digest: ${registry.registrySha256}`
+    `\nREGISTRY BUILT: ${s.coreTools} core (${listingsOnly ? 'reused, not rebuilt' : 'kernel-audited'}) + ${s.ecosystemTools} ecosystem (GitHub-indexed) = ${s.totalTools} tools | ${s.totalLeanFiles} Lean files, ${s.totalTheorems} kernel-audited theorems, 0 sorrys, 0 custom axioms | ${programs.attestedPrograms} CI-attested programs.\nTree digest: ${registry.registrySha256}`
   );
 }
 
